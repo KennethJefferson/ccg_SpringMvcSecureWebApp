@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 50px;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .card {
+            margin-top: 20px;
+        }
+        .role-badge {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Card -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>Home Page</h2>
+            </div>
+            <div class="card-body">
+                <p class="lead">Welcome to our Home Page!</p>
+
+                <!-- User Information Section -->
+                <!-- TODO: Display logged-in user info in Chunk 2 -->
+                <div class="alert alert-info">
+                    <strong>User:</strong>
+                    <span sec:authentication="name">Guest</span>
+                    <br>
+                    <strong>Roles:</strong>
+                    <span sec:authentication="principal.authorities">None</span>
+                </div>
+
+                <!-- Logout Form -->
+                <form th:action="@{/logout}" method="post" class="mb-3">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Navigation Links Card -->
+        <!-- TODO: Role-based link visibility will be added in Chunk 2 -->
+        <div class="card">
+            <div class="card-header">
+                <h4>Navigation</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <!-- Link visible to SUPERVISOR role -->
+                    <li class="list-group-item">
+                        <a th:href="@{/supervisors}" class="btn btn-outline-primary">
+                            Supervisors Meeting
+                        </a>
+                        <span class="badge bg-warning text-dark role-badge">SUPERVISOR</span>
+                    </li>
+
+                    <!-- Link visible to ADMIN role -->
+                    <li class="list-group-item">
+                        <a th:href="@{/operations}" class="btn btn-outline-danger">
+                            Operations Center
+                        </a>
+                        <span class="badge bg-danger role-badge">ADMIN</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-4">
+            <small class="text-muted">Spring MVC Security Tutorial</small>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

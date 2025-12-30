@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        /* Error message styling */
+        .msg {
+            color: red;
+            font-weight: bold;
+        }
+        /* Success message styling */
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h3>Login Page</h3>
+
+    <!-- Login Form -->
+    <!--
+        action="#" is a placeholder, th:action sets the actual URL
+        th:action="@{/authenticate}" sends data to Spring Security for processing
+        method="post" is required for form submission with credentials
+    -->
+    <form action="#" th:action="@{/authenticate}" method="post">
+
+        <!-- Error Message Display -->
+        <!-- Shows when login fails (bad credentials) -->
+        <div th:if="${param.error}">
+            <p class="msg">You entered invalid username or password.</p>
+        </div>
+
+        <!-- Logout Success Message Display -->
+        <!-- Shows when user has successfully logged out -->
+        <div th:if="${param.logout}">
+            <p class="success">You have been logged out.</p>
+        </div>
+
+        <!-- Username Field -->
+        <!-- Name must be "username" - Spring Security default -->
+        <p>
+            Username: <input type="text" name="username" />
+        </p>
+
+        <!-- Password Field -->
+        <!-- Name must be "password" - Spring Security default -->
+        <p>
+            Password: <input type="password" name="password" />
+        </p>
+
+        <!-- Submit Button -->
+        <p>
+            <input type="submit" value="Login" />
+        </p>
+    </form>
+
+</body>
+</html>

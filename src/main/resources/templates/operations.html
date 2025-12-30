@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations Center</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 50px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Operations Content Card -->
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h2><i class="bi bi-gear"></i> Operations Center</h2>
+            </div>
+            <div class="card-body">
+                <!-- TODO: Content will be expanded in Chunk 2 -->
+                <div class="alert alert-danger">
+                    <strong>Admin Only!</strong> This page is only accessible to users with the ADMIN role.
+                </div>
+
+                <h4>System Operations</h4>
+                <p>Welcome to the Operations Center. Administrative functions include:</p>
+                <ul class="list-group mb-3">
+                    <li class="list-group-item list-group-item-danger">System configuration management</li>
+                    <li class="list-group-item list-group-item-danger">User account administration</li>
+                    <li class="list-group-item list-group-item-danger">Security audit logs</li>
+                    <li class="list-group-item list-group-item-danger">Database maintenance</li>
+                </ul>
+
+                <!-- Back to Home Link -->
+                <a th:href="@{/}" class="btn btn-primary">
+                    <i class="bi bi-house"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
